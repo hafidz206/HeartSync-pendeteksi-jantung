@@ -19,10 +19,10 @@
     --secondary-blue: #1E8FCB;
 
     /* Neutral & Background Colors */
-    --bg-page: #FFFFFF;
+    --bg-page: #F7F9FC;
     --bg-card: #FFFFFF;
-    --bg-muted: #F9FAFB;
-    --bg-subtle: #F3F4F6;
+    --bg-muted: #F8FAFC;
+    --bg-subtle: #F1F5F9;
     
     /* Text Colors with Strict Contrast Hierarchy */
     --text-primary: #111827;     /* High contrast black */

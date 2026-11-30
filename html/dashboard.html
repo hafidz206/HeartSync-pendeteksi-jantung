@@ -4,107 +4,183 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - HeartSync</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="../css/global.css">
+    <title>Beranda - HeartSync</title>
+    <link rel="icon" href="../img/hs/logo.png">
+    <link rel="stylesheet" href="../css/hs-common.css">
     <link rel="stylesheet" href="../css/dashboard.css">
-    <script>
-        // Cek login awal
-        const savedUserStr = localStorage.getItem('heartsync_user');
-        const savedEmail = localStorage.getItem('userEmail');
-        if (!localStorage.getItem('isLoggedIn') && !savedUserStr && !savedEmail) {
-            window.location.replace('login.html');
-        } else {
-            try {
-                const u = JSON.parse(savedUserStr || '{}');
-                const em = (u.email || savedEmail || '').toLowerCase().trim();
-                const cem = (u.custom_email || '').toLowerCase().trim();
-                const isAdmin = em.endsWith('@heartsync.com') || cem.endsWith('@heartsync.com') || (u.role === 'admin');
-                if (isAdmin) {
-                    // Admin otomatis diarahkan ke Dashboard Admin tanpa kuesioner
-                    window.location.replace('admin.html');
-                }
-            } catch (e) { }
-        }
-    </script>
+    <script src="../js/hs-guard.js"></script>
 </head>
 
-<body class="dashboard-page">
+<body data-page="beranda">
 
-    <!-- Global SVG Definitions -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-        <defs>
-            <symbol id="logo" viewBox="0 0 120 100">
-                <path d="M60 94 8 40C-2 24 8 6 26 6c14 0 24 8 34 22L60 94Z" fill="#E04545" />
-                <path d="M60 28C70 12 90 4 104 14c14 12 12 30 0 44L60 94Z" fill="#1E8FCB" />
-                <line x1="44" y1="4" x2="44" y2="8" stroke="#E04545" stroke-width="2.5" stroke-linecap="round" />
-                <line x1="38" y1="7" x2="41" y2="10" stroke="#E04545" stroke-width="2.5" stroke-linecap="round" />
-                <line x1="50" y1="7" x2="47" y2="10" stroke="#E04545" stroke-width="2.5" stroke-linecap="round" />
-                <path d="M22 54h18l8-24 12 40 10-34 8 18h42" fill="none" stroke="#fff" stroke-width="9"
-                    stroke-linejoin="round" stroke-linecap="round" />
-                <path d="M22 54h18l8-24 12 40 10-34 8 18h42" fill="none" stroke="#1177B8" stroke-width="5"
-                    stroke-linejoin="round" stroke-linecap="round" />
-                <path d="M102 54l6-4M102 54l6 4" fill="none" stroke="#1177B8" stroke-width="3" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                <line x1="97" y1="47" x2="110" y2="47" stroke="#1E8FCB" stroke-width="2" stroke-linecap="round" />
-                <line x1="97" y1="61" x2="110" y2="61" stroke="#1E8FCB" stroke-width="2" stroke-linecap="round" />
-                <path d="M44 14v14M37 21h14" stroke="#fff" stroke-width="5" stroke-linecap="round" />
-            </symbol>
-        </defs>
-    </svg>
+    <header class="header" id="site-header"></header>
 
-    <!-- Top Navigation -->
-    <header class="wrap">
-        <nav class="dash-nav" id="nav"></nav>
-    </header>
+    <main class="container main">
+        <section class="hero" id="hero"></section>
 
-    <!-- Main Dynamic Content Views -->
-    <main class="wrap" id="view"></main>
-
-    <!-- Footer -->
-    <footer class="dash-footer">
-        <div class="wrap footer-wrap">
-            <div>
-                <b>TENTANG APLIKASI</b>
-                <p>HeartSync adalah aplikasi yang dirancang untuk membantu pengguna mengenali risiko kesehatan jantung,
-                    memantau data kesehatan, serta mendapatkan rekomendasi pola makan, aktivitas fisik, dan waktu tidur
-                    untuk mendukung gaya hidup yang lebih sehat.</p>
+        <section class="section">
+            <div class="section__head">
+                <div>
+                    <h2 class="section__title"><span class="icon-box icon-box--sm" data-icon="searchHealth"></span>Ringkasan Kesehatan</h2>
+                    <p class="section__sub">Pantau indikator kesehatanmu dalam satu tempat</p>
+                </div>
             </div>
-            <div>
-                <b>MORE INFORMATION</b>
-                <p>HeartSync@gmail.com<br>@HeartSync_</p>
+            <div class="grid grid--4">
+                <article class="card stat">
+                    <div class="stat__top">
+                        <h3 class="stat__label">Detak Jantung</h3>
+                        <span class="icon-box icon-box--lg icon--heartFill" data-icon="heartFill"></span>
+                    </div>
+                    <p class="stat__value" data-vital="hr">79 Bpm</p>
+                    <div class="stat__meta">
+                        <span class="badge" data-vital-badge>Normal</span>
+                        <p class="stat__time" data-vital-time>Terakhir di perbarui 21 okt 2026, 08:30</p>
+                    </div>
+                </article>
+                <article class="card stat">
+                    <div class="stat__top">
+                        <h3 class="stat__label">Tekanan Darah</h3>
+                        <span class="icon-box icon-box--lg icon--dropPulse" data-icon="dropPulse"></span>
+                    </div>
+                    <p class="stat__value" data-vital="bp">110/70 mmHg</p>
+                    <div class="stat__meta">
+                        <span class="badge" data-vital-badge>Normal</span>
+                        <p class="stat__time" data-vital-time>Terakhir di perbarui 21 okt 2026, 08:30</p>
+                    </div>
+                </article>
+                <article class="card stat">
+                    <div class="stat__top">
+                        <h3 class="stat__label">Gula Darah</h3>
+                        <span class="icon-box icon-box--lg icon--dropper" data-icon="dropper"></span>
+                    </div>
+                    <p class="stat__value" data-vital="gl">98 mg/dl</p>
+                    <div class="stat__meta">
+                        <span class="badge" data-vital-badge>Normal</span>
+                        <p class="stat__time" data-vital-time>Terakhir di perbarui 21 okt 2026, 08:30</p>
+                    </div>
+                </article>
+                <article class="card stat">
+                    <div class="stat__top">
+                        <h3 class="stat__label">Berat Badan</h3>
+                        <span class="icon-box icon-box--lg icon--scaleFill" data-icon="scaleFill"></span>
+                    </div>
+                    <p class="stat__value" data-vital="wt">52 kg</p>
+                    <div class="stat__meta">
+                        <span class="badge" data-vital-badge>Normal</span>
+                        <p class="stat__time" data-vital-time>Terakhir di perbarui 21 okt 2026, 08:30</p>
+                    </div>
+                </article>
             </div>
-        </div>
-    </footer>
+        </section>
 
-    <!-- Modal Tambah Data Pengukuran -->
-    <div class="dash-modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-        <form id="mform">
-            <h3 id="modalTitle">Tambah Data Pengukuran</h3>
-
-            <label for="m-hr">Detak jantung (bpm)</label>
-            <input id="m-hr" name="hr" type="number" required min="30" max="220" value="75">
-
-            <label for="m-bp">Tekanan darah (mmHg)</label>
-            <input id="m-bp" name="bp" required pattern="\d{2,3}/\d{2,3}" value="110/70" placeholder="110/70">
-
-            <label for="m-gl">Gula darah (mg/dl)</label>
-            <input id="m-gl" name="gl" type="number" required min="30" max="600" value="95">
-
-            <label for="m-wt">Berat badan (kg)</label>
-            <input id="m-wt" name="wt" type="number" required min="10" max="300" value="52">
-
-            <div class="btn-row">
-                <button type="button" class="btn-outline-pill" id="mcancel" style="flex:1">Batal</button>
-                <button type="submit" class="btn-primary" style="flex:1">Simpan Data</button>
+        <section class="section">
+            <div class="section__head">
+                <div>
+                    <h2 class="section__title"><span class="icon-box icon-box--sm" data-icon="chartDots"></span>Rekap Data Kesehatan</h2>
+                    <p class="section__sub">Lihat perkembangan kesehatanmu dari waktu ke waktu</p>
+                </div>
             </div>
-        </form>
-    </div>
+            <div class="grid recap">
+                <article class="card condition">
+                    <h3>Kondisi Kamu</h3>
+                    <p class="condition__sub">Berdasarkan hasil klasifikasi terakhir</p>
+                    <div class="condition__risk">
+                        <span class="condition__icon" data-icon="heartFill"></span>
+                        <p><small>Resiko Jantung</small><strong data-risk-label>Sedang</strong></p>
+                    </div>
+                    <p class="condition__update">Update Terakhir<br><span data-last-update>21 okt 2026, 08:30</span></p>
+                    <a class="btn btn--outline btn--block" href="quiz.html">Cek kembali</a>
+                </article>
+
+                <article class="card heart">
+                    <div class="heart__head">
+                        <h3><span class="icon-box icon-box--md" data-icon="heartFill"></span><span>Detak Jantung <em>(bpm)</em></span></h3>
+                        <label class="select-wrap select-wrap--wide">
+                            <select class="select" id="period" aria-label="Periode grafik">
+                                <option value="mingguan">Minggu ini</option>
+                                <option value="bulanan">Bulan ini</option>
+                                <option value="tahunan">Tahun ini</option>
+                            </select>
+                            <span class="select-wrap__icon" data-icon="arrowDR"></span>
+                        </label>
+                    </div>
+                    <div class="chart heart__chart" id="heart-chart" data-label="Grafik detak jantung" data-x-start="24"></div>
+                </article>
+
+                <article class="card average">
+                    <h3><span class="icon-box icon-box--md" data-icon="chartLine"></span>Rata - Rata</h3>
+                    <ul>
+                        <li><span class="icon-box icon-box--xs icon--heartFill" data-icon="heartFill"></span>Detak Jantung<strong data-avg="hr">76 bpm</strong></li>
+                        <li><span class="icon-box icon-box--xs icon--dropPulse" data-icon="dropPulse"></span>Tekanan Darah<strong data-avg="bp">112/72 mmHg</strong></li>
+                        <li><span class="icon-box icon-box--xs icon--dropper" data-icon="dropper"></span>Gula Darah<strong data-avg="gl">100 mg/dl</strong></li>
+                        <li><span class="icon-box icon-box--xs icon--scaleFill" data-icon="scaleFill"></span>Berat Badan<strong data-avg="wt">52 kg</strong></li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section__head">
+                <div>
+                    <h2 class="section__title"><span class="icon-box icon-box--sm" data-icon="bulb"></span>Rekomendasi Untukmu</h2>
+                    <p class="section__sub">Pilihlah makanan, olahraga, dan waktu tidur yang sesuai dengan kebutuhanmu</p>
+                </div>
+            </div>
+            <div class="grid recommend">
+                <article class="card tip">
+                    <img src="../img/hs/makan-siang.jpg" width="254" height="108" alt="Ikan tuna panggang, telur rebus, dan salad">
+                    <div class="tip__head">
+                        <h3>Makan Siang</h3>
+                        <span class="tag">Makanan</span>
+                    </div>
+                    <ul class="tip__list">
+                        <li>Ikan Tuna</li>
+                        <li>Timun</li>
+                        <li>Telur</li>
+                        <li>Selada</li>
+                    </ul>
+                    <p class="tip__total">Total 920 Kalori</p>
+                    <a class="btn btn--outline btn--block" href="rekomendasi.html#makanan">Lihat selengkapnya</a>
+                </article>
+
+                <article class="card tip">
+                    <img src="../img/hs/jalan-kaki.jpg" width="254" height="108" alt="Perempuan berjalan kaki di taman">
+                    <div class="tip__head">
+                        <h3>Jalan kaki</h3>
+                        <span class="tag">Olahraga</span>
+                    </div>
+                    <p class="tip__text">Minimal 1.000 langkah per hari sebagai target awal bagi pemula, sesuaikan kondisi tubuhmu.</p>
+                    <a class="btn btn--outline btn--block" href="rekomendasi.html#olahraga">Lihat selengkapnya</a>
+                </article>
+
+                <article class="sleep">
+                    <div class="sleep__head">
+                        <span class="sleep__icon" data-icon="moon"></span>
+                        <div>
+                            <h3>Kualitas &amp; Waktu Tidur</h3>
+                            <p>Rekomendasi: 7-8 jam/hari</p>
+                        </div>
+                    </div>
+                    <div class="sleep__panel">
+                        <p class="sleep__label">SLEEP TIMER &amp; STOPWATCH</p>
+                        <p class="sleep__time" id="timer" role="timer">07 : 30 : 00</p>
+                        <div class="sleep__actions">
+                            <button class="pill pill--start" id="timer-start" type="button"><span data-icon="play"></span><span>Mulai Tidur</span></button>
+                            <button class="pill pill--reset" id="timer-reset" type="button"><span data-icon="reload"></span><span>Reset</span></button>
+                        </div>
+                    </div>
+                    <p class="sleep__quality"><span>Kualitas Tidur Semalam</span><span>94% (Sangat Baik)</span></p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="site-footer"></footer>
 
     <script src="../js/global.js"></script>
+    <script src="../js/hs-icons.js"></script>
+    <script src="../js/hs-chart.js"></script>
+    <script src="../js/hs-common.js"></script>
     <script src="../js/dashboard.js"></script>
 </body>
 

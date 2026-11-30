@@ -1,0 +1,43 @@
+/* ===== Rekomendasi ===== */
+.rec-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#makanan, #olahraga { scroll-margin-top: 24px; }
+.rec-label { font-size: 14px; font-weight: 700; line-height: 20px; color: #b92b38; }
+.meal .rec-label, .sport .rec-label { position: relative; top: 1px; }
+.dots { font-size: 14.9px; line-height: 26px; color: var(--muted); }
+.dots li { position: relative; padding-left: 14px; }
+.dots li::before { content: ''; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: #a6afbf; }
+
+.meal { min-height: 488px; }
+.meal h3 { position: relative; top: 2px; margin-top: 8px; font-size: 23.8px; line-height: 32px; }
+.meal__main { position: relative; height: 213px; padding: 18px 0 0 168px; border-bottom: 1px solid var(--border); }
+.meal__main img { position: absolute; left: 2px; top: 13px; }
+.meal__cal { font-size: 14.9px; line-height: 20px; color: #c92f37; }
+.meal__main .meal__cal { position: absolute; left: 168px; top: 175px; }
+.meal h4 { position: relative; top: 1px; margin-top: 14px; font-size: 18px; line-height: 26px; }
+.snack { position: relative; height: 127px; padding: 35px 0 0 136px; }
+.snack img { position: absolute; left: 1px; top: 7px; }
+.snack .meal__cal { margin-top: 9px; }
+
+.sport { min-height: 304px; }
+.sport h3 { position: relative; top: 2px; margin-top: 8px; font-size: 22.2px; line-height: 30px; }
+.sport__body { display: flex; align-items: flex-start; margin-top: 28px; }
+.sport__body img { flex: none; margin-left: -2px; }
+.sport__body p { margin: 3px 0 0 7px; font-size: 14.9px; line-height: 24px; color: var(--muted); }
+
+@media (max-width: 1359px) {
+  .rec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .rec-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 479px) {
+  .meal__main { height: auto; min-height: 200px; padding: 17px 0 16px 142px; }
+  .meal__main img { left: -4px; width: 136px; height: auto; }
+  .meal__main .meal__cal { position: static; margin-top: 14px; padding-left: 0; }
+  .snack { padding-left: 126px; }
+  .sport__body { flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  .sport__body p { margin: 0; }
+}
+@media print {
+  .rec-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
