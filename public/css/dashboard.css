@@ -1,0 +1,349 @@
+/* ===== Beranda (Compact Telemetry & Geometric) ===== */
+/* ===== Ringkasan Metrik Vital ===== */
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+}
+.stat__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.stat__label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.stat__value {
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.stat__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+  flex-wrap: wrap;
+}
+.stat__time {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Rekap Data Kesehatan ===== */
+.recap {
+  grid-template-columns: minmax(210px, 1fr) minmax(320px, 2.05fr) minmax(210px, 1fr);
+}
+.condition {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.condition h3 { font-size: 15px; line-height: 1.3; }
+.condition__sub { font-size: 12px; line-height: 1.4; color: var(--muted); margin-top: -4px; }
+.condition__risk {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-inner);
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #c9252f;
+}
+.stat__top .icon-box { width: 28px; height: 28px; border-radius: 8px; }
+.stat__top .icon-box[data-icon="heartLine"] svg { width: 68%; height: 68%; }
+.stat__top .icon-box[data-icon="syringe"] svg { width: 72%; height: 72%; }
+.stat__top .icon-box[data-icon="dropMinus"] svg { width: 112%; height: 112%; }
+.stat__top .icon-box[data-icon="scaleLine"] svg { width: 118%; height: 118%; }
+
+.condition__icon {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 9px;
+  background: #ffe4e6;
+  border: 1px solid rgba(211, 41, 53, 0.18);
+  color: var(--red-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.condition__icon svg { width: 20px; height: 20px; }
+.average li .icon-box { width: 22px; height: 22px; border-radius: 6px; }
+.average li .icon-box[data-icon="heartLine"] svg { width: 68%; height: 68%; }
+.average li .icon-box[data-icon="syringe"] svg { width: 72%; height: 72%; }
+.average li .icon-box[data-icon="dropMinus"] svg { width: 112%; height: 112%; }
+.average li .icon-box[data-icon="scaleLine"] svg { width: 118%; height: 118%; }
+.condition__risk small { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.condition__risk strong { display: block; font-size: 18px; line-height: 1.2; margin-top: 2px; }
+.condition__update { font-size: 11.5px; line-height: 1.45; color: var(--muted); margin-top: auto; font-variant-numeric: tabular-nums; }
+
+.heart {
+  display: flex;
+  flex-direction: column;
+}
+.heart__head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.heart h3, .average h3 { display: flex; align-items: center; gap: 8px; font-size: 14.5px; line-height: 1.3; }
+.heart h3 em { font-style: normal; font-weight: 500; font-size: 12.5px; color: var(--muted); }
+.heart__chart { margin-top: 14px; }
+
+.average {
+  display: flex;
+  flex-direction: column;
+}
+.average ul { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.average li {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 12px;
+  color: var(--muted);
+  border-bottom: 1px dashed var(--border);
+  white-space: nowrap;
+}
+.average li:last-child { border-bottom: 0; }
+.average li .icon-box { margin-right: 8px; }
+.average li strong {
+  margin-left: auto;
+  padding-left: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Rekomendasi & Sleep Telemetry ===== */
+.recommend {
+  grid-template-columns: minmax(220px, 1fr) minmax(220px, 1fr) minmax(300px, 1.45fr);
+}
+.tip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.tip img {
+  width: 100%;
+  height: 108px;
+  object-fit: cover;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--border);
+}
+.tip__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+.tip h3 { font-size: 15.5px; line-height: 1.3; }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: #ffe5e8;
+  color: #c9252f;
+  font-size: 11px;
+  font-weight: 700;
+  flex: none;
+}
+.tip__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 10px;
+  width: 100%;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.tip__list li::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 7px 2px 0;
+  border-radius: 50%;
+  background: #9ca3af;
+}
+.tip__total { font-size: 13px; font-weight: 600; color: var(--text); }
+.tip__text { font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.tip .btn { margin-top: auto; flex: none; }
+
+/* ===== Sleep Telemetry Widget (Compact Geometric) ===== */
+.sleep {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius-card);
+  color: #fff;
+  overflow: hidden;
+  background-color: #0d1016;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    radial-gradient(circle at 92% 12%, rgba(233, 55, 61, 0.24) 0%, transparent 52%);
+  background-size: 16px 16px, 16px 16px, 100% 100%;
+  border: 1px solid #1e2430;
+}
+.sleep__geo {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 72px;
+  height: 72px;
+  pointer-events: none;
+  opacity: 0.55;
+}
+.sleep__head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sleep__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+  border-radius: 8px;
+  background: rgba(233, 55, 61, 0.16);
+  border: 1px solid rgba(233, 55, 61, 0.32);
+  color: #fca5a5;
+}
+.sleep__head h3 { font-size: 14.5px; line-height: 1.25; letter-spacing: -0.01em; }
+.sleep__head p { font-size: 11px; font-weight: 500; line-height: 1.3; margin-top: 1px; color: #94a3b8; }
+
+.sleep__panel {
+  position: relative;
+  z-index: 1;
+  padding: 12px;
+  border-radius: 9px;
+  background: rgba(15, 19, 27, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+.sleep__label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+}
+.sleep__time {
+  margin-top: 4px;
+  font-size: clamp(1.5rem, 2.3vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sleep__actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+  max-width: 136px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  transition: filter .18s, background .18s;
+}
+.pill:hover { filter: brightness(1.1); }
+.pill [data-icon] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+.pill--start { background: var(--red); }
+.pill--start [data-icon] { width: 13px; height: 13px; }
+.pill--start .is-pause { border-inline: 3px solid #fff; width: 9px; height: 10px; margin: 0 2px; }
+.pill--reset { max-width: 96px; background: #232834; border: 1px solid rgba(255, 255, 255, 0.08); }
+
+.sleep__foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+}
+.sleep__quality {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #cbd5e1;
+  font-variant-numeric: tabular-nums;
+}
+.sleep__quality span:last-child { color: #4ade80; }
+.sleep__meter {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.sleep__meter > i {
+  display: block;
+  width: 94%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--red), #4ade80);
+}
+
+/* ===== Responsif Multi-Rasio ===== */
+@media (max-width: 1023px) {
+  .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .recap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .heart { order: -1; grid-column: 1 / -1; }
+  .recommend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sleep { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  .recap, .recommend { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 479px) {
+  .grid--4 { grid-template-columns: minmax(0, 1fr); }
+  .heart__head { flex-wrap: wrap; }
+  .sleep__actions { flex-wrap: wrap; }
+  .pill { max-width: none; }
+}
